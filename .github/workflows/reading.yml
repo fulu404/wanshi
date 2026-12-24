@@ -1,0 +1,55 @@
+name: Daily reading room
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '53 0,3,10 * * *'
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: reading-pages
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.sync.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Copy newly published editions and validate the full reader
+        id: sync
+        run: |
+          python3 sync.py
+          test -s portable/dist/index.html
+          if ! git diff --quiet -- archive.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- archive.json
+            git commit -m "Archive published reading edition"
+            git push
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            echo 'publish=no' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo 'publish=yes' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.sync.outputs.publish == 'yes'
+        with:
+          path: portable/dist
+  publish:
+    if: needs.update.outputs.publish == 'yes'
+    needs: update
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
