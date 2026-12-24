@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f6">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="万事阅览室 · 每日中文阅读精选。主题导读、中文全译与阅读笔记。">
+<title>万事阅览室</title>
+<style>
+:root{--ink:#241e1c;--accent:#862d3b;--muted:#655d58;--line:#d8d1c8;--paper:#faf9f6;--serif:"Songti SC",STSong,"Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC",SimSun,serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden],.enhance{display:none!important}
+.js .enhance:not([hidden]){display:flex!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.72 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit;background:none}
+button,select,a{touch-action:manipulation;cursor:pointer}
+button{border:0;padding:7px 2px;min-height:44px}
+button:hover,a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.24em}
+a{color:var(--accent);text-underline-offset:.22em}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.4;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{max-width:1080px;width:calc(100% - 44px);margin:auto}
+#home{padding:26px 0 64px}
+.banner{background:#3b2d23;position:relative;color:#fffdf6;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(150px,21vw,230px);padding:clamp(24px,5vw,56px)}
+.banner img,.banner:after{display:block;width:100%;height:100%;inset:0;position:absolute;z-index:-2;object-fit:cover;object-position:50% 56%}
+.banner:after{content:'';background:linear-gradient(95deg,#160c04b5,#28160655 47%,transparent 78%);z-index:-1}
+.banner h1{font-weight:800;font-size:clamp(2.2rem,6.25vw,4.7rem);letter-spacing:.08em;line-height:1.35}
+.banner p{font-size:1rem;letter-spacing:.16em}
+.bar,nav,.byline,.options,.tools,.chips{display:flex;flex-wrap:wrap;align-items:center;gap:5px 18px}
+.bar{border-bottom:1px solid var(--ink);margin-bottom:12px;justify-content:space-between;padding:4px 0 0;gap:0 10px}
+nav button{border-bottom:3px solid transparent;min-height:50px;padding-bottom:5px}
+button[aria-pressed=true]{color:var(--accent);font-weight:700}
+nav button[aria-pressed=true]{border-color:var(--accent)}
+#dates{font-size:.94rem;padding:8px 4px;max-width:100%;border:1px solid var(--line);border-radius:4px;min-height:40px}
+#search{padding:10px 0 18px}
+input{min-width:0;border:1px solid var(--line);padding:10px 13px;background:white;border-radius:4px;width:100%;font-size:1rem}
+.chips{font-size:.96rem;color:var(--muted);gap:0 18px}
+.chips button{padding:5px 0}
+.chips button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.38em}
+.issue-line{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 16px;padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.issue-line h2{font-size:1.38rem}
+.meta,.issue-line span,.small{color:var(--muted);font-size:.91rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:46px}
+.card{padding:25px 0 27px;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.card h3{font-size:clamp(1.4rem,2.6vw,1.92rem);margin:.3em 0}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--accent)}
+.card.lead{grid-column:1/-1}
+.lead h3{font-size:clamp(1.75rem,3.2vw,2.65rem);line-height:1.3;max-width:24em}
+.card .excerpt{margin:.7em 0 1em;color:#423a35;max-width:54em;font-size:1.055rem}
+.kicker{color:var(--accent);font-size:.94rem;font-weight:650}
+.options{margin-top:auto;gap:5px 22px}
+.primary{font-size:1rem;display:inline-flex;align-items:center;min-height:44px;padding:7px 15px;border-radius:4px;background:var(--accent);color:white;text-decoration:none;font-weight:650}
+.primary:hover{background:#68232e;color:white;text-decoration:none}
+.options button{color:var(--accent)}
+#none{padding:1em 0;color:var(--muted)}
+article{max-width:730px;margin:0 auto;padding:0 0 56px;line-height:1.88;font-size:1.15rem}
+.tools{position:sticky;top:0;z-index:2;justify-content:space-between;background:var(--paper);padding:4px 0;border-bottom:1px solid var(--line);margin-bottom:26px;gap:0 9px;font-size:1rem}
+.back{text-decoration:none;color:var(--accent);font-weight:660;min-height:44px;display:inline-flex;align-items:center}
+article h2{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.28;margin:10px 0 12px}
+article .meta{margin:0 0 10px;line-height:1.6}
+article .original{font:1.03rem/1.5 Georgia,serif;color:var(--muted);margin-bottom:20px}
+article h3{font-size:1.28em;border-bottom:1px solid var(--line);padding-bottom:7px;margin:1.5em 0 .6em}
+article h4{font-size:1.12em;margin:1.3em 0 .45em}
+article p{margin-bottom:.88em;white-space:pre-line}
+article p.kicker{margin:0}
+article .jump{display:flex;flex-wrap:wrap;gap:2px 23px;font-size:1rem}
+article .jump a{padding:6px 0}
+article :is(h2,h3,h4){scroll-margin-top:72px}
+article .note{font-size:.95em;padding:.75em 1em;border-left:3px solid var(--accent);background:#f3efea;margin:1em 0;color:#4b4038}
+article .note b{color:var(--accent);margin-right:.8em}
+figure{margin:1.3em 0}
+figure img{max-width:100%;height:auto;display:block;margin:auto}
+figcaption{font-size:.96rem;color:var(--muted);padding-top:9px}
+article footer{border-top:1px solid var(--line);margin-top:24px;padding:15px 0;font-size:1rem}
+footer a{display:inline-block;margin-right:16px;padding:6px 0}
+#message{position:fixed;bottom:4vh;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:.5em 1em;border-radius:4px;z-index:10;width:max-content;max-width:90vw}
+.big article{font-size:1.42rem}
+.big .excerpt{font-size:1.26rem}
+.big .meta,.big figcaption{font-size:1.06rem}
+@media(max-width:710px){.grid{display:block}.wrap{width:calc(100% - 36px)}#home{padding-top:0}.banner{margin:0 -18px;min-height:142px}.banner img{object-position:50% 53%}.bar{margin-bottom:7px}nav{gap:0 17px}.card{padding:21px 0}.chips{gap:0 14px}.tools{margin-bottom:17px}.tools button{font-size:.95rem}.issue-line{padding:6px 0 12px}#dates{font-size:.91rem}.banner p{font-size:.935rem}}
+@media(max-width:370px){.bar nav{gap:0 12px}.tools{font-size:.94rem}.tools button{font-size:.88rem}.bar{font-size:.94rem}.bar>button{font-size:.9rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main id="home">
+<header class="banner"><img alt="" src="__COVER__"><h1>万事阅览室</h1><p>每日中文阅读精选</p></header>
+<div class="bar enhance"><nav aria-label="阅览室"><button id="all" aria-pressed="true">本期</button><button id="find" aria-pressed="false">找文章</button><button id="saved" aria-pressed="false">收藏</button></nav><button class="share" hidden>分享阅览室</button></div>
+<div class="enhance" id="search" hidden><input id="q" type="search" autocomplete="off" maxlength="100" placeholder="搜主题、作者或正文" aria-label="搜索文章"></div>
+<div class="issue-line enhance"><h2 id="shelf">本期精选</h2><select id="dates" aria-label="选择日期">__DATES__</select><span id="count" aria-live="polite"></span></div>
+<div class="chips enhance" id="filters" aria-label="筛选主题"></div>
+<div id="list" class="grid">__CARDS__</div>
+<p id="none" hidden></p>
+</main>
+__STORIES__
+</div>
+<div role="status" id="message" hidden></div>
+<script>
+'use strict';
+(function(){
+const el=id=>document.getElementById(id), home=el('home'), dates=el('dates'), q=el('q');
+const all=Array.from(document.querySelectorAll('article')), cards=Array.from(document.querySelectorAll('.card'));
+const storagePrefix='wanshi.reader.', online=/^https?:$/.test(location.protocol);
+function read(key,defaultValue){try{return localStorage.getItem(storagePrefix+key)||defaultValue}catch(e){return defaultValue}}
+let noticeTimer;
+function toast(msg){el('message').textContent=msg;el('message').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el('message').hidden=true,2600)}
+function store(key,val){try{localStorage.setItem(storagePrefix+key,val)}catch(e){toast('当前浏览器只能在本次阅读中保存设置。')}}
+let bookmarks=[];try{const parsed=JSON.parse(read('saved','[]'));if(Array.isArray(parsed)) bookmarks=parsed}catch(e){}
+let big=read('size','')==='big', mode='all', topic='', lastCard='', prevScroll=0;
+const norm=x=>x.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+const index=cards.map((card,i)=>norm(card.textContent+' '+all[i].textContent));
+function toolbar(){
+ document.body.classList.toggle('big',big);
+ document.querySelectorAll('.size').forEach(b=>{b.textContent=big?'标准字':'大字';b.setAttribute('aria-pressed',String(big))});
+ document.querySelectorAll('[data-save]').forEach(b=>{const saved=bookmarks.includes(b.dataset.save);b.textContent=saved?'已收藏':'收藏';b.setAttribute('aria-pressed',String(saved))});
+}
+function render(){
+ ['all','find','saved'].forEach(m=>el(m).setAttribute('aria-pressed',String(mode===m)));
+ el('search').hidden=mode!=='find';
+ dates.hidden=mode!=='all';
+ el('shelf').textContent=mode==='all'?(dates.selectedIndex===0?'本期精选':'往期精选'):mode==='find'?'全部期刊':'我的收藏';
+ const words=norm(q.value).split(' ');
+ const match=cards.map((c,i)=>mode==='all'?c.dataset.date===dates.value:mode==='saved'?bookmarks.includes(c.dataset.id):words.every(w=>index[i].includes(w)));
+ const tags=Array.from(new Set(cards.filter((_,i)=>match[i]).map(c=>c.dataset.topic)));
+ if(!tags.includes(topic))topic='';
+ const chips=el('filters');chips.textContent='';
+ if(tags.length>1)['',...tags].forEach(t=>{const b=document.createElement('button');b.textContent=t||'全部';b.setAttribute('aria-pressed',String(t===topic));b.onclick=()=>{topic=t;render()};chips.appendChild(b)});
+ let n=0;
+ cards.forEach((c,i)=>{c.hidden=!match[i]||!!topic&&c.dataset.topic!==topic;c.classList.toggle('lead',!c.hidden&&!n&&mode==='all'&&!topic);if(!c.hidden)n++});
+ el('count').hidden=mode==='all';el('count').textContent=n+' 篇';
+ el('none').hidden=n>0;
+ el('none').textContent=mode==='saved'?'还没有收藏。点文章旁的「收藏」，以后可以在这台设备上找回。':'没有找到相关文章，试试更短的关键词。';
+}
+function route(){
+ const id=location.hash.slice(1).split('_')[0];
+ const story=all.find(a=>a.id===id);
+ if(story&&!home.hidden){lastCard=story.id;prevScroll=window.scrollY}
+ home.hidden=!!story;
+ all.forEach(a=>{a.hidden=a!==story});
+ document.title=story?story.querySelector('h2').textContent+' · 万事阅览室':'万事阅览室';
+ if(story){
+  const dest=el(location.hash.slice(1));
+  if(dest&&dest!==story&&story.contains(dest))dest.scrollIntoView();else window.scrollTo(0,0);
+ }else{
+  render();
+  const target=cards.find(c=>c.dataset.id===lastCard);
+  if(target&&target.hidden&&mode==='all'){dates.value=target.dataset.date;topic='';render()}
+  window.scrollTo(0,prevScroll);
+ }
+}
+document.querySelectorAll('.size').forEach(b=>b.onclick=()=>{const y=window.scrollY;const a=b.closest('article');const p=y/Math.max(a.scrollHeight,1);big=!big;store('size',big?'big':'normal');toolbar();window.scrollTo(0,p*a.scrollHeight)});
+document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{
+ const id=b.dataset.save, before=bookmarks.includes(id);bookmarks=before?bookmarks.filter(x=>x!==id):bookmarks.concat(id);
+ toolbar();render();toast(before?'已取消收藏':'已收藏到本机');store('saved',JSON.stringify(bookmarks));
+});
+document.querySelectorAll('.share').forEach(b=>{b.hidden=!online;if(!online)return;b.onclick=async()=>{
+ const article=b.closest('article');const url=location.origin+location.pathname+(article?'#'+article.id:'');
+ try{if(navigator.share){await navigator.share({title:document.title,url});return}
+ await navigator.clipboard.writeText(url);toast('链接已复制')}catch(e){if(e.name!=='AbortError')prompt('请复制这个链接',url)}
+}});
+['all','find','saved'].forEach(m=>el(m).onclick=()=>{mode=m;topic='';if(m==='all') dates.selectedIndex=0;render();if(m==='find')q.focus()});
+dates.onchange=()=>{topic='';render()};q.oninput=()=>{topic='';render()};
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+window.addEventListener('hashchange',route);toolbar();render();document.documentElement.classList.add('js');route();
+})();
+</script>
+</body>
+</html>
